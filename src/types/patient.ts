@@ -4,7 +4,9 @@ export type Patient = {
   id: number;
   firstName: string;
   lastName: string;
-  contactNumber: string;
+  dateOfBirth: string;
+  patientContactNumber: string;
+  emergencyContactNumber: string;
   gender: string;
   consultations: Consultation[];
 };

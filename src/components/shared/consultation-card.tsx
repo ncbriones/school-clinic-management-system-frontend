@@ -35,7 +35,7 @@ const ConsultationCard = ({ consultation }: ConsultationCardProps) => {
         </h2>
         <p className="mt-1 text-xs font-medium tracking-wide text-slate-500">
           Contact Number: {formatContactNumber(
-            consultation.patient?.contactNumber,
+            consultation.patient?.patientContactNumber,
           )}
         </p>
       </div>

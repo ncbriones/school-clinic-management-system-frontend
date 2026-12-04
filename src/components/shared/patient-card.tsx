@@ -29,6 +29,15 @@ const PatientCard = ({ patient, onStartConsultation }: PatientCardProps) => {
         <div className="space-y-3 mb-6">
           <div>
             <p className="mb-0.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Date of Birth
+            </p>
+            <p className="text-sm font-medium tracking-wide text-slate-700">
+              {new Date(`${patient.dateOfBirth}T00:00:00`).toLocaleDateString()}
+            </p>
+          </div>
+
+          <div>
+            <p className="mb-0.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
               Gender
             </p>
             <p className="text-sm font-medium tracking-wide text-slate-700">
@@ -38,10 +47,19 @@ const PatientCard = ({ patient, onStartConsultation }: PatientCardProps) => {
 
           <div>
             <p className="mb-0.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Emergency Contact
+            </p>
+            <p className="text-sm font-medium tracking-wide text-slate-700">
+              {formatContactNumber(patient.emergencyContactNumber)}
+            </p>
+          </div>
+
+          <div>
+            <p className="mb-0.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
               Contact Number
             </p>
             <p className="text-sm font-medium tracking-wide text-slate-700">
-              {formatContactNumber(patient.contactNumber)}
+              {formatContactNumber(patient.patientContactNumber)}
             </p>
           </div>
 

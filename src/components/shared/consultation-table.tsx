@@ -32,7 +32,7 @@ const ConsultationTable = ({ consultations }: ConsultationTableProps) => {
     const searchableText = [
       consultation.patient?.firstName,
       consultation.patient?.lastName,
-      consultation.patient?.contactNumber,
+      consultation.patient?.patientContactNumber,
       consultation.illness?.name,
       consultation.reasonOfVisit,
       consultation.medicineGiven?.genericName,
@@ -100,7 +100,9 @@ const ConsultationTable = ({ consultations }: ConsultationTableProps) => {
                       : "Unknown patient"}
                   </td>
                   <td className="whitespace-nowrap px-5 py-3.5 text-slate-600">
-                    {formatContactNumber(consultation.patient?.contactNumber)}
+                    {formatContactNumber(
+                      consultation.patient?.patientContactNumber,
+                    )}
                   </td>
                   <td className="px-5 py-3.5">
                     {consultation.illness?.name ?? "Not recorded"}

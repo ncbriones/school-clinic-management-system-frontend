@@ -47,7 +47,8 @@ const Patients = () => {
     const fullName = `${patient.firstName} ${patient.lastName}`.toLowerCase();
     return (
       (fullName.includes(normalizedSearch) ||
-        patient.contactNumber.toLowerCase().includes(normalizedSearch)) &&
+        patient.patientContactNumber.toLowerCase().includes(normalizedSearch) ||
+        patient.emergencyContactNumber.toLowerCase().includes(normalizedSearch)) &&
       (genderFilter === "all" || patient.gender.toLowerCase() === genderFilter)
     );
   });
@@ -107,17 +108,29 @@ const Patients = () => {
             </select>
           </div>
           {filteredPatients.length > 0 ? (
-            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-              <table className="w-full min-w-[48rem] border-collapse text-left text-sm">
+            <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
+              <table className="w-full table-fixed border-collapse text-left text-xs sm:text-sm">
                 <thead>
                   <tr className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
-                    <th className="px-4 py-3 font-semibold">Name</th>
-                    <th className="px-4 py-3 font-semibold">Contact Number</th>
-                    <th className="px-4 py-3 font-semibold">Gender</th>
-                    <th className="px-4 py-3 text-right font-semibold">
+                    <th className="w-[34%] px-2 py-3 font-semibold sm:px-3 md:w-[13%]">
+                      Patient
+                    </th>
+                    <th className="hidden w-[10%] px-2 py-3 font-semibold sm:px-3 md:table-cell">
+                      Date of Birth
+                    </th>
+                    <th className="w-[22%] px-2 py-3 font-semibold sm:px-3 md:w-[17%]">
+                      Contact
+                    </th>
+                    <th className="w-[22%] px-2 py-3 font-semibold sm:px-3 md:w-[17%]">
+                      Emergency Contact
+                    </th>
+                    <th className="hidden w-[9%] px-2 py-3 font-semibold sm:px-3 md:table-cell">
+                      Gender
+                    </th>
+                    <th className="hidden w-[14%] px-2 py-3 text-right font-semibold sm:px-3 md:table-cell">
                       Total Consultations
                     </th>
-                    <th className="px-4 py-3 text-center font-semibold">
+                    <th className="w-[22%] px-1 py-3 text-center font-semibold sm:px-2 md:w-[20%]">
                       Action
                     </th>
                   </tr>
@@ -139,26 +152,46 @@ const Patients = () => {
                         key={patient.id}
                         className="transition-colors hover:bg-slate-50"
                       >
-                        <td className="px-4 py-3.5 font-medium text-slate-900">
-                          {`${capitalizeText(patient.firstName)} ${capitalizeText(patient.lastName)}`}
+                        <td className="break-words px-2 py-3.5 font-medium text-slate-900 sm:px-3">
+                          <span>
+                            {`${capitalizeText(patient.firstName)} ${capitalizeText(patient.lastName)}`}
+                          </span>
+                          <span className="mt-1 block text-[10px] font-normal text-slate-500 md:hidden">
+                            {new Date(
+                              `${patient.dateOfBirth}T00:00:00`,
+                            ).toLocaleDateString()}{" "}
+                            · {capitalizeText(patient.gender)} ·{" "}
+                            {consultationCount} visits
+                          </span>
                         </td>
-                        <td className="px-4 py-3.5 text-slate-600">
-                          {formatContactNumber(patient.contactNumber)}
+                        <td className="hidden whitespace-nowrap px-2 py-3.5 text-slate-600 sm:px-3 md:table-cell">
+                          {new Date(
+                            `${patient.dateOfBirth}T00:00:00`,
+                          ).toLocaleDateString()}
                         </td>
-                        <td className="px-4 py-3.5 text-slate-600">
+                        <td className="break-all px-2 py-3.5 text-slate-600 sm:px-3">
+                          {formatContactNumber(patient.patientContactNumber)}
+                        </td>
+                        <td className="break-all px-2 py-3.5 text-slate-600 sm:px-3">
+                          {formatContactNumber(patient.emergencyContactNumber)}
+                        </td>
+                        <td className="hidden px-2 py-3.5 text-slate-600 sm:px-3 md:table-cell">
                           {capitalizeText(patient.gender)}
                         </td>
-                        <td className="px-4 py-3.5 text-right text-slate-700">
+                        <td className="hidden px-2 py-3.5 text-right text-slate-700 sm:px-3 md:table-cell">
                           {consultationCount}
                         </td>
-                        <td className="px-4 py-3.5 text-center">
+                        <td className="px-1 py-3.5 text-center sm:px-3">
                           <button
                             onClick={() =>
                               setSelectedPatientForConsult(patient)
                             }
-                            className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
+                            className="rounded-lg bg-blue-600 px-2 py-1.5 text-[10px] font-semibold text-white transition-colors hover:bg-blue-700 sm:px-3 sm:text-xs"
                           >
-                            Start Consultation
+                            <span className="sm:hidden">Start</span>
+                            <span className="hidden sm:inline">
+                              Start Consultation
+                            </span>
                           </button>
                         </td>
                       </tr>
@@ -180,7 +213,6 @@ const Patients = () => {
         </div>
       )}
 
-      {/* Dynamic Modal Container for Consultations */}
       <Modal
         title={`New Consultation: ${selectedPatientForConsult ? `${selectedPatientForConsult.firstName} ${selectedPatientForConsult.lastName}` : ""}`}
         isOpen={selectedPatientForConsult !== null}

@@ -10,23 +10,45 @@ export default function AddPatientForm({
   onClose,
   onSuccess,
 }: AddPatientFormProps) {
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const latestAllowedDateOfBirth = [
+    yesterday.getFullYear(),
+    String(yesterday.getMonth() + 1).padStart(2, "0"),
+    String(yesterday.getDate()).padStart(2, "0"),
+  ].join("-");
   const [firstName, setFirstName] = useState<string>("");
   const [lastName, setLastName] = useState<string>("");
-  const [contactNumber, setContactNumber] = useState<string>("");
+  const [dateOfBirth, setDateOfBirth] = useState<string>("");
+  const [patientContactNumber, setPatientContactNumber] = useState<string>("");
+  const [emergencyContactNumber, setEmergencyContactNumber] =
+    useState<string>("");
   const [gender, setGender] = useState<string>("");
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!firstName || !lastName || !contactNumber || !gender) return;
+    if (
+      !firstName ||
+      !lastName ||
+      !dateOfBirth ||
+      !patientContactNumber ||
+      !emergencyContactNumber ||
+      !gender
+    ) {
+      return;
+    }
 
     try {
       await api.post("/api/patients", {
         firstName,
         lastName,
-        contactNumber,
+        dateOfBirth,
+        patientContactNumber,
+        emergencyContactNumber,
         gender: gender.toLowerCase(),
       });
       onSuccess();
+      onClose();
     } catch (error) {
       console.error(error);
     }
@@ -63,16 +85,45 @@ export default function AddPatientForm({
         </div>
       </div>
 
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label className="block text-sm tracking-wider font-semibold mb-1.5">
+            Date of Birth
+          </label>
+          <input
+            type="date"
+            required
+            value={dateOfBirth}
+            onChange={(e) => setDateOfBirth(e.target.value)}
+            max={latestAllowedDateOfBirth}
+            className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+          />
+        </div>
+        <div>
+          <label className="block text-sm tracking-wider font-semibold mb-1.5">
+            Patient Contact Number
+          </label>
+          <input
+            type="tel"
+            required
+            value={patientContactNumber}
+            onChange={(e) => setPatientContactNumber(e.target.value)}
+            placeholder="e.g., +63 912 345 6789"
+            className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+          />
+        </div>
+      </div>
+
       <div>
         <label className="block text-sm tracking-wider font-semibold mb-1.5">
-          Contact Number
+          Emergency Contact Number
         </label>
         <input
           type="tel"
           required
-          value={contactNumber}
-          onChange={(e) => setContactNumber(e.target.value)}
-          placeholder="e.g., +63 912 345 6789"
+          value={emergencyContactNumber}
+          onChange={(e) => setEmergencyContactNumber(e.target.value)}
+          placeholder="e.g., +63 917 123 4567"
           className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
         />
       </div>
