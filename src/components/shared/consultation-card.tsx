@@ -1,4 +1,5 @@
 import type { Consultation } from "@/types/consultation";
+import { formatContactNumber } from "@/utils/format-contact-number";
 
 type ConsultationCardProps = {
   consultation: Consultation;
@@ -27,58 +28,60 @@ const ConsultationCard = ({ consultation }: ConsultationCardProps) => {
     : "Unknown Student";
 
   return (
-    <div className="bg-primary border border-primary/80 rounded-2xl p-6 shadow-md hover:shadow-lg transition-all duration-200 text-white font-inter">
-      <div className="mb-4 border-b border-white/10 pb-3">
-        <h2 className="text-xl font-bold tracking-wide capitalize">
+    <div className="rounded-xl border border-slate-200 bg-white p-5 text-slate-700 shadow-sm transition-shadow duration-200 hover:shadow-md md:p-6">
+      <div className="mb-4 border-b border-slate-200 pb-3">
+        <h2 className="text-lg font-semibold tracking-tight capitalize text-slate-900">
           {patientName}
         </h2>
-        <p className="text-xs text-white tracking-wider font-semibold mt-0.5">
-          ID Number: {consultation.patient?.idNumber || "N/A"}
+        <p className="mt-1 text-xs font-medium tracking-wide text-slate-500">
+          Contact Number: {formatContactNumber(
+            consultation.patient?.contactNumber,
+          )}
         </p>
       </div>
 
       <div className="space-y-3.5">
         <div>
-          <p className="text-sm text-white font-semibold tracking-wider mb-0.5">
+          <p className="mb-0.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
             Diagnosis:
           </p>
-          <p className="text-sm font-semibold text-white capitalize">
+          <p className="text-sm font-semibold capitalize text-slate-900">
             {consultation.illness?.name || "No diagnosis logged"}
           </p>
         </div>
 
         <div>
-          <p className="text-sm text-white font-semibold tracking-wider mb-0.5">
+          <p className="mb-0.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
             Reason of Visit:
           </p>
-          <p className="text-sm text-slate-200 break-words">
+          <p className="break-words text-sm text-slate-700">
             {consultation.reasonOfVisit}
           </p>
         </div>
 
         <div>
-          <p className="text-sm text-white font-semibold tracking-wider mb-0.5">
+          <p className="mb-0.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
             Medicine Given:
           </p>
           {consultation.medicineGiven ? (
-            <p className="text-sm font-semibold text-white capitalize">
+            <p className="text-sm font-semibold capitalize text-slate-900">
               {consultation.medicineGiven.genericName}{" "}
-              <span className="text-sm font-normal ml-1">
+              <span className="ml-1 text-sm font-normal text-slate-600">
                 ({"Qty. "}
                 {consultation.medicineQuantityGiven})
               </span>
             </p>
           ) : (
-            <p className="text-sm italic text-slate-400">None dispensed</p>
+            <p className="text-sm italic text-slate-500">None dispensed</p>
           )}
         </div>
 
         {/* Row 4: Visit Date at the Bottom */}
         <div>
-          <p className="text-sm text-white font-semibold tracking-wider mb-0.5">
+          <p className="mb-0.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
             Visit Date:
           </p>
-          <p className="text-sm text-white">
+          <p className="text-sm text-slate-700">
             {formatDate(consultation.visitedAt)}
           </p>
         </div>

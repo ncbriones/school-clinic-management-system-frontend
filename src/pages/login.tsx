@@ -3,6 +3,7 @@ import { useAuthContext } from "@/contexts/auth";
 import { isAxiosError } from "axios";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Logo from "@/../public/pateros-doctors-clinic.jpg";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -47,45 +48,58 @@ const Login = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-secondary font-inter">
+    <div className="flex min-h-screen items-center justify-center bg-primary p-4 font-inter">
       <form
         onSubmit={handleLoginSubmit}
-        className="w-full max-w-md bg-primary p-10 rounded-md shadow-md text-white"
+        className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xl sm:p-8"
       >
-        <div className="p-5">
-          <h2 className="text-2xl font-bold mb-4 text-center">
-            School Clinic Management System
+        <div className="mb-7 flex flex-col items-center gap-3 text-center">
+          <img
+            src={Logo}
+            className="h-14 w-14 rounded-xl border border-slate-100 bg-white p-1 object-contain"
+            alt="Pateros Doctors Clinic logo"
+          />
+          <h2 className="text-2xl font-semibold tracking-tight">
+            Clinic Management System
           </h2>
         </div>
-        <div className="p-5">
-          <label className="text-base font-medium">Email:</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="name@gmail.com"
-            className="w-full border p-2 mb-3 rounded mt-1"
-            required
-          />
-          <label className="text-base font-medium">Password:</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter Password"
-            className="w-full border p-2 mb-4 rounded mt-1"
-            required
-          />
+        <div className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-slate-700">
+              Email
+            </label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="name@gmail.com"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
+              required
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-slate-700">
+              Password
+            </label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter Password"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
+              required
+            />
+          </div>
           <button
             type="submit"
-            className="w-full bg-green-900 text-white py-2 rounded font-semibold mt-4"
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded font-semibold mt-4 transition-colors"
           >
             Log In
           </button>
         </div>
-        <div className="text-center text-sm">
-          <h6>Admin email: admin@gmail.com</h6>
-          <h6>Admin password: admin123</h6>
+        <div className="mt-6 rounded-lg bg-slate-50 p-3 text-center text-xs text-slate-500">
+          <p>Admin email: admin@gmail.com</p>
+          <p>Admin password: admin123</p>
         </div>
       </form>
     </div>

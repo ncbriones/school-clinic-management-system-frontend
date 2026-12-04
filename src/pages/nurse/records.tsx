@@ -1,5 +1,5 @@
 import { api } from "@/api/axios";
-import ConsultationCard from "@/components/shared/consultation-card";
+import ConsultationTable from "@/components/shared/consultation-table";
 import type { Consultation } from "@/types/consultation";
 import { useEffect, useState } from "react";
 
@@ -20,30 +20,23 @@ const Records = () => {
   }, []);
 
   return (
-    <div className="p-6 bg-tertiary min-h-screen text-slate-800 rounded-2xl">
-      <div className="flex justify-between items-center mb-8 bg-primary p-5 rounded-2xl">
+    <div className="-m-4 min-h-full bg-slate-50 p-4 text-slate-900 md:-m-6 md:p-8">
+      <header className="mb-7 border-b border-slate-200 pb-6">
         <div>
-          <h1 className="text-2xl font-bold text-white pb-3 font-inter">
+          <h1 className="text-2xl font-semibold tracking-tight">
             Clinic Consultation Records
           </h1>
-          <p className="text-md text-white font-inter">
+          <p className="mt-1 text-sm text-slate-500">
             View and monitor all patient medical visits and clinic
             consultations.
           </p>
         </div>
-      </div>
+      </header>
 
       {consultations.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 max-w-6xl">
-          {consultations.map((consultation) => (
-            <ConsultationCard
-              key={consultation.id}
-              consultation={consultation}
-            />
-          ))}
-        </div>
+        <ConsultationTable consultations={consultations} />
       ) : (
-        <div className="bg-primary border border-primary/60 rounded-2xl p-12 text-center text-slate-300 text-sm w-full">
+        <div className="w-full rounded-xl border border-slate-200 bg-white p-12 text-center text-sm text-slate-500 shadow-sm">
           No school clinic consultation records found as of the moment.
         </div>
       )}

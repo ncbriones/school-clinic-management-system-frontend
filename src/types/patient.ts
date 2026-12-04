@@ -2,9 +2,9 @@ import type { Consultation } from "./consultation";
 
 export type Patient = {
   id: number;
-  idNumber: string;
   firstName: string;
   lastName: string;
+  contactNumber: string;
   gender: string;
   consultations: Consultation[];
 };

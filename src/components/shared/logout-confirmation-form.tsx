@@ -9,7 +9,7 @@ const LogoutConfirmationForm = ({
 }: LogoutConfirmationFormProps) => {
   return (
     <div>
-      <p className="text-sm text-white leading-relaxed mb-6">
+      <p className="mb-6 text-sm leading-relaxed text-slate-200">
         Are you sure you want to log out? You will need to re-enter your
         credentials to log back in again.
       </p>
@@ -24,7 +24,7 @@ const LogoutConfirmationForm = ({
         </button>
         <button
           onClick={onConfirm}
-          className="px-3.5 py-2 bg-green-900 hover:bg-green-700 text-white rounded-xl text-sm font-medium transition-colors shadow-sm shadow-red-600/10"
+          className="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-medium transition-colors shadow-sm"
         >
           Confirm
         </button>

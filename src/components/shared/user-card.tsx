@@ -4,11 +4,13 @@ import { UserCircleIcon } from "@phosphor-icons/react";
 const UserCard = () => {
   const { name, role } = useAuthContext();
   return (
-    <div className="flex border-white p-2 rounded-xl bg-secondary">
-      <UserCircleIcon size={45} className="" />
-      <div className="ml-2">
-        <h2 className="font-bold">{name}</h2>
-        <h3>ROLE: {role}</h3>
+    <div className="flex min-w-0 items-center gap-3 rounded-lg border border-white/10 bg-white/5 p-3">
+      <UserCircleIcon size={36} className="shrink-0 text-white/75" />
+      <div className="min-w-0">
+        <h2 className="truncate text-sm font-semibold leading-5">{name}</h2>
+        <h3 className="mt-0.5 text-[11px] font-medium uppercase tracking-wider text-white/55">
+          {role}
+        </h3>
       </div>
     </div>
   );

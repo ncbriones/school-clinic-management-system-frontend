@@ -30,6 +30,7 @@ const AddMedicineForm = ({ onClose, onSuccess }: AddMedicineFormProps) => {
     try {
       await api.post("/api/medicines", payload);
       onSuccess();
+      onClose();
     } catch (error) {
       console.error(error);
     }
@@ -47,7 +48,7 @@ const AddMedicineForm = ({ onClose, onSuccess }: AddMedicineFormProps) => {
           value={genericName}
           onChange={(e) => setGenericName(e.target.value)}
           placeholder="e.g., Paracetamol, Ibuprofen, Amoxicillin"
-          className="w-full border border-slate-200 rounded-lg p-2.5 text-sm focus:outline-none focus:border-green-950 focus:ring-1 focus:ring-green-600"
+          className="w-full rounded-lg border border-slate-200 p-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
         />
       </div>
 
@@ -63,7 +64,7 @@ const AddMedicineForm = ({ onClose, onSuccess }: AddMedicineFormProps) => {
           }
           min={0}
           placeholder="Enter stock quantity"
-          className="w-full border border-slate-200 rounded-lg p-2.5 text-sm focus:outline-none focus:border-green-950 focus:ring-1 focus:ring-green-600"
+          className="w-full rounded-lg border border-slate-200 p-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
         />
       </div>
 
@@ -79,7 +80,7 @@ const AddMedicineForm = ({ onClose, onSuccess }: AddMedicineFormProps) => {
           }
           placeholder="Enter reorder level"
           min={0}
-          className="w-full border border-slate-200 rounded-lg p-2.5 text-sm focus:outline-none focus:border-green-950 focus:ring-1 focus:ring-green-600"
+          className="w-full rounded-lg border border-slate-200 p-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
         />
       </div>
       <div>
@@ -91,7 +92,7 @@ const AddMedicineForm = ({ onClose, onSuccess }: AddMedicineFormProps) => {
           value={expiresAt}
           onChange={(e) => setExpiresAt(e.target.value)}
           placeholder=""
-          className="w-full border border-slate-200 rounded-lg p-2.5 text-sm focus:outline-none focus:border-green-950 focus:ring-1 focus:ring-green-600"
+          className="w-full rounded-lg border border-slate-200 p-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
         />
       </div>
 
@@ -105,7 +106,7 @@ const AddMedicineForm = ({ onClose, onSuccess }: AddMedicineFormProps) => {
         </button>
         <button
           type="submit"
-          className="px-4 py-2 bg-green-900 hover:bg-green-700 text-white rounded-lg text-sm font-medium transition-colors"
+          className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"
         >
           Add Medicine
         </button>

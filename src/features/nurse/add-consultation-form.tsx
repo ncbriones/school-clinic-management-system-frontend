@@ -70,7 +70,7 @@ export default function AddConsultationForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 text-white font-inter">
+    <form onSubmit={handleSubmit} className="space-y-5 font-inter text-white">
       {/* Reason of Visit TextArea Input */}
       <div>
         <label className="block text-sm tracking-wider font-semibold mb-1.5">
@@ -82,7 +82,7 @@ export default function AddConsultationForm({
           value={reasonOfVisit}
           onChange={(e) => setReasonOfVisit(e.target.value)}
           placeholder="e.g., high temperature, stomach is hurting, etc."
-          className="w-full bg-primary border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:border-green-700 text-white "
+          className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
         />
       </div>
 
@@ -94,7 +94,7 @@ export default function AddConsultationForm({
           required
           value={selectedIllnessId}
           onChange={(e) => handleIllnessChange(e.target.value)}
-          className="w-full bg-primary border border-slate-200  rounded-xl p-3 text-sm focus:outline-none focus:border-green-700 text-white capitalize"
+          className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm capitalize text-slate-900 focus:border-blue-600 focus:outline-none"
         >
           <option value="">Choose Diagnosis</option>
           {illnesses.map((illness) => (
@@ -115,7 +115,7 @@ export default function AddConsultationForm({
           disabled={!selectedIllnessId}
           value={selectedMedicineId}
           onChange={(e) => setSelectedMedicineId(e.target.value)}
-          className="w-full bg-primary border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:border-green-700 text-white disabled:opacity-40 disabled:cursor-not-allowed"
+          className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 focus:border-blue-600 focus:outline-none disabled:cursor-not-allowed disabled:opacity-40"
         >
           <option value="">
             {!selectedIllnessId
@@ -146,7 +146,7 @@ export default function AddConsultationForm({
           min={1}
           value={quantity}
           onChange={(e) => setQuantity(Number(e.target.value))}
-          className="w-full bg-primary border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:border-green-700 text-white"
+          className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
         />
       </div>
 
@@ -160,7 +160,7 @@ export default function AddConsultationForm({
         </button>
         <button
           type="submit"
-          className="px-4 py-2 bg-green-900 hover:bg-green-700 text-white rounded-lg text-sm font-medium transition-colors"
+          className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"
         >
           Create Consultation
         </button>

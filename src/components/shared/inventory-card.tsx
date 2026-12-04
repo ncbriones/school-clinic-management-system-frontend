@@ -5,7 +5,7 @@ type InventoryCardProps = {
 };
 
 const InventoryCard = ({ inventory }: InventoryCardProps) => {
-  const formatDate = (dateString: string) => {
+  const formatDate = (dateString?: string) => {
     if (!dateString) return "N/A";
     return new Date(dateString).toLocaleDateString("en-US", {
       month: "short",
@@ -14,15 +14,17 @@ const InventoryCard = ({ inventory }: InventoryCardProps) => {
     });
   };
 
-  const isLowStock = inventory.stockQuantity <= inventory.stockAlert;
+  const isLowStock = inventory.stockQuantity <= inventory.reorderLevel;
 
-  const isExpired = new Date(inventory.expiresAt) < new Date();
+  const isExpired = inventory.expiresAt
+    ? new Date(inventory.expiresAt) < new Date()
+    : false;
 
   return (
-    <div className="bg-primary text-white p-5 rounded-2xl border border-primary/80 shadow-md flex flex-col justify-between hover:shadow-lg transition-shadow duration-200">
+    <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 text-slate-700 shadow-sm transition-shadow duration-200 hover:shadow-md">
       <div>
         <div className="flex justify-between items-start mb-3 gap-2">
-          <h3 className="font-bold text-xl font-inter tracking-wide capitalize">
+          <h3 className="font-semibold text-lg tracking-tight capitalize text-slate-900">
             {inventory.genericName}
           </h3>
           <div className="flex gap-1.5 shrink-0">
@@ -35,7 +37,7 @@ const InventoryCard = ({ inventory }: InventoryCardProps) => {
                 Low Stock
               </span>
             ) : (
-              <span className="bg-green-900 text-white text-xs py-2 px-3 rounded-md font-semibold font-inter uppercase">
+              <span className="rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold uppercase text-emerald-700">
                 Valid
               </span>
             )}
@@ -43,28 +45,28 @@ const InventoryCard = ({ inventory }: InventoryCardProps) => {
         </div>
 
         <div className="mb-4">
-          <p className="text-base font-inter text-slate-100">
+          <p className="text-sm font-medium text-slate-500">
             Inventory Status:
           </p>
           <p
-            className={`text-sm tracking-tight mt-0.5 ${isLowStock ? "text-amber-400" : "text-white"}`}
+            className={`mt-0.5 text-sm font-semibold tracking-tight ${isLowStock ? "text-amber-700" : "text-slate-900"}`}
           >
             {inventory.stockQuantity}{" "}
-            <span className="text-sm text-slate-200">units available</span>
+            <span className="text-sm font-normal text-slate-500">units available</span>
           </p>
         </div>
 
         {inventory.treatedIllnesses &&
           inventory.treatedIllnesses.length > 0 && (
             <div className="mt-2 mb-4">
-              <p className="text-sm text-slate-100 mb-1.5 tracking-wider">
+              <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
                 Treated Conditions:
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {inventory.treatedIllnesses.map((illness) => (
                   <span
                     key={illness.id}
-                    className="bg-white/10 text-slate-200 border border-white/1 text-xs px-2.5 py-0.5 rounded-full font-inter"
+                    className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-600"
                   >
                     {illness.name}
                   </span>
@@ -74,15 +76,15 @@ const InventoryCard = ({ inventory }: InventoryCardProps) => {
           )}
       </div>
 
-      <div className="border-t border-white/10 pt-3 mt-auto flex flex-col sm:flex-row justify-between text-xs text-slate-300 font-inter gap-1">
+      <div className="mt-auto flex flex-col justify-between gap-1 border-t border-slate-200 pt-3 text-xs text-slate-500 sm:flex-row">
         <div>
-          <span className="font-semibold text-white">Added Date:</span>{" "}
+          <span className="font-semibold text-slate-700">Added Date:</span>{" "}
           {formatDate(inventory.addedAt)}
         </div>
         <div>
-          <span className="font-semibold text-white">Expiry Date:</span>{" "}
+          <span className="font-semibold text-slate-700">Expiry Date:</span>{" "}
           <span
-            className={isExpired ? "text-red-400 font-bold" : "text-slate-300"}
+            className={isExpired ? "font-bold text-red-700" : "text-slate-500"}
           >
             {formatDate(inventory.expiresAt)}
           </span>

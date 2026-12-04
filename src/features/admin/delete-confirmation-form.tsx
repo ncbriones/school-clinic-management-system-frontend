@@ -22,9 +22,9 @@ const DeleteConfirmationForm = ({
   };
   return (
     <form onSubmit={handleSubmit}>
-      <p className="text-sm text-white leading-relaxed mb-6">
+      <p className="mb-6 text-sm leading-relaxed text-slate-200">
         Are you sure you want to permanently delete Nurse{" "}
-        <strong className="text-white font-semibold">{itemName}</strong>? This
+        <strong className="font-semibold text-white">{itemName}</strong>? This
         action cannot be reversed.
       </p>
 
@@ -40,7 +40,7 @@ const DeleteConfirmationForm = ({
           type="submit"
           className="px-3.5 py-2 bg-red-800 hover:bg-[#d3111e] text-white rounded-xl text-sm font-medium transition-colors shadow-sm shadow-red-600/10"
         >
-          Confirm Delete
+          Delete
         </button>
       </div>
     </form>

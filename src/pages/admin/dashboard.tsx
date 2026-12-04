@@ -41,30 +41,44 @@ const AdminDashboard = () => {
   }, []);
 
   return (
-    <div className="p-6 bg-tertiary min-h-screen text-slate-800 rounded-2xl">
-      <div className="flex justify-between items-start mb-8 bg-primary p-5 rounded-2xl">
+    <div className="-m-4 min-h-full bg-slate-50 p-4 text-slate-900 md:-m-6 md:p-8">
+      <header className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white pb-3 font-inter">
-            Welcome, {name}!
-          </h1>
-          <p className="text-md text-white font-inter">
-            An overview of the school clinic.
+          <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
+          <p className="mt-1 text-sm text-slate-500">
+            Welcome back, {name}. Here&apos;s your clinic overview.
           </p>
         </div>
         <LiveClock />
-      </div>
+      </header>
 
-      <div className="bg-primary border border-primary/60 rounded-2xl p-6 text-left text-slate-400 text-sm w-full">
-        <h1 className="font-bold text-xl text-white mb-4">Overview</h1>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl">
-          <SummaryCard title={"Consultations"} count={consultations?.length} />
-          <SummaryCard title={"Inventories"} count={inventories.length} />
-          <SummaryCard title={"Nurses"} count={nurses.length} />
+      <section className="mt-7">
+        <h2 className="mb-4 text-2xl font-semibold">Overview</h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <SummaryCard
+            title="Consultations"
+            count={consultations.length}
+            description="Consultations recorded"
+            tone="neutral"
+          />
+          <SummaryCard
+            title="Medicines"
+            count={inventories.length}
+            description="Items in the clinic inventory"
+            tone="blue"
+          />
+          <SummaryCard
+            title="Nurses"
+            count={nurses.length}
+            description="Registered nurses"
+            tone="amber"
+          />
         </div>
-        <div className="max-w-6xl mt-4">
-          <LowStockList inventories={inventories} />
-        </div>
-      </div>
+      </section>
+
+      <section className="mt-7">
+        <LowStockList inventories={inventories} />
+      </section>
     </div>
   );
 };

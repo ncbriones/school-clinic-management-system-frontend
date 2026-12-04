@@ -4,7 +4,7 @@ const LiveClock = () => {
   const [time, setTime] = useState<Date>(new Date());
 
   useEffect(() => {
-    const timer = setInterval(() => setTime(new Date()), 0);
+    const timer = setInterval(() => setTime(new Date()), 1000);
 
     return () => clearInterval(timer);
   }, []);
@@ -12,7 +12,7 @@ const LiveClock = () => {
   const formattedTime = time.toLocaleTimeString();
 
   return (
-    <div className="text-white flex-col items-start justify-start h-full">
+    <div className="w-fit rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600">
       <p>Time: {formattedTime}</p>
     </div>
   );

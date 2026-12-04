@@ -45,7 +45,7 @@ const AddNurseForm = ({ onSuccess, onClose }: AddNurseFormProps) => {
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Enter Nurse Name"
-          className="w-full border border-slate-200 rounded-lg p-2.5 text-sm focus:outline-none focus:border-green-950 focus:ring-1 focus:ring-green-600"
+          className="w-full rounded-lg border border-slate-200 p-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
         />
       </div>
 
@@ -57,7 +57,7 @@ const AddNurseForm = ({ onSuccess, onClose }: AddNurseFormProps) => {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="name@gmail.com"
-          className="w-full border border-slate-200 rounded-lg p-2.5 text-sm focus:outline-none focus:border-green-950 focus:ring-1 focus:ring-green-600"
+          className="w-full rounded-lg border border-slate-200 p-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
         />
       </div>
 
@@ -69,7 +69,7 @@ const AddNurseForm = ({ onSuccess, onClose }: AddNurseFormProps) => {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="••••••••"
-          className="w-full border border-slate-200 rounded-lg p-2.5 text-sm focus:outline-none focus:border-green-950 focus:ring-1 focus:ring-green-600"
+          className="w-full rounded-lg border border-slate-200 p-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
         />
       </div>
 
@@ -83,7 +83,7 @@ const AddNurseForm = ({ onSuccess, onClose }: AddNurseFormProps) => {
         </button>
         <button
           type="submit"
-          className="px-4 py-2 bg-green-900 hover:bg-green-700 text-white rounded-lg text-sm font-medium transition-colors"
+          className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"
         >
           Add Nurse
         </button>

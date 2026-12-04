@@ -20,7 +20,6 @@ const AddTreatmentForm = ({
   useEffect(() => {
     const fetchMedicines = async () => {
       try {
-        // Update this endpoint to match your actual backend route for fetching medicines
         const response = await api.get<Medicine[]>("/api/medicines");
         setMedicineOptions(response.data);
       } catch (err) {
@@ -42,6 +41,7 @@ const AddTreatmentForm = ({
     try {
       await api.post(`/api/illnesses/${illness.id}/medicines`, payload);
       onSuccess();
+      onClose();
     } catch (error) {
       console.error(error);
     }
@@ -51,7 +51,7 @@ const AddTreatmentForm = ({
     <form onSubmit={handleSubmit} className="space-y-4 text-white">
       <div>
         <label className="block text-sm font-medium mb-1">Target Illness</label>
-        <div className="w-full border p-2.5 rounded-lg text-sm font-semibold ">
+        <div className="w-full rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-sm font-semibold text-slate-900">
           {illness.name}
         </div>
       </div>
@@ -64,7 +64,7 @@ const AddTreatmentForm = ({
           required
           value={selectedMedicineId}
           onChange={(e) => setSelectedMedicineId(e.target.value)}
-          className="w-full bg-primary border p-2.5 rounded-lg text-sm outline-none focus:border-green-700"
+          className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm text-slate-900 outline-none focus:border-blue-600"
         >
           <option value="">Choose a Medicine</option>
           {medicineOptions.map((med) => (
@@ -85,7 +85,7 @@ const AddTreatmentForm = ({
         </button>
         <button
           type="submit"
-          className="px-4 py-2 bg-green-900 hover:bg-emerald-700 text-white rounded-lg text-sm font-medium transition-colors disabled:opacity-50"
+          className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors disabled:opacity-50"
         >
           Add Treatment
         </button>

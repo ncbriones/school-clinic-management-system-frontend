@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 type ModalProps = {
   title: string;
@@ -8,26 +8,41 @@ type ModalProps = {
 };
 
 const Modal = ({ title, children, isOpen, onClose }: ModalProps) => {
+  const titleId = useId();
+
   if (!isOpen) return null;
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
-        className="absolute inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity"
+        aria-hidden="true"
+        className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity"
         onClick={onClose}
       />
 
-      <div className="relative bg-primary text-white w-full max-w-md rounded-2xl shadow-2xl p-6 transform transition-all z-10">
-        <div className="flex justify-between items-center mb-6">
-          <h3 className="text-xl font-bold">{title}</h3>
-          <button
-            onClick={onClose}
-            className="text-white hover:text-slate-600 text-2xl p-1"
-          >
-            &times;
-          </button>
-        </div>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className="relative z-10 w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-primary text-white shadow-2xl"
+      >
+        <div className="p-6">
+          <div className="mb-6 flex items-center justify-between gap-4">
+            <h3 id={titleId} className="min-w-0 text-lg font-semibold leading-6">
+              {title}
+            </h3>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close dialog"
+              className="shrink-0 rounded-full p-2 text-xl leading-none text-white/60 transition-colors hover:bg-white/5 hover:text-brand-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light"
+            >
+              &times;
+            </button>
+          </div>
 
-        {children}
+          {children}
+        </div>
       </div>
     </div>
   );

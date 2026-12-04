@@ -10,20 +10,20 @@ export default function AddPatientForm({
   onClose,
   onSuccess,
 }: AddPatientFormProps) {
-  const [idNumber, setIdNumber] = useState<string>("");
   const [firstName, setFirstName] = useState<string>("");
   const [lastName, setLastName] = useState<string>("");
+  const [contactNumber, setContactNumber] = useState<string>("");
   const [gender, setGender] = useState<string>("");
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!idNumber || !firstName || !lastName || !gender) return;
+    if (!firstName || !lastName || !contactNumber || !gender) return;
 
     try {
       await api.post("/api/patients", {
-        idNumber,
         firstName,
         lastName,
+        contactNumber,
         gender: gender.toLowerCase(),
       });
       onSuccess();
@@ -33,21 +33,7 @@ export default function AddPatientForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 text-white font-inter">
-      <div>
-        <label className="block text-sm tracking-wider font-semibold mb-1.5">
-          ID Number
-        </label>
-        <input
-          type="text"
-          required
-          value={idNumber}
-          onChange={(e) => setIdNumber(e.target.value)}
-          placeholder="e.g., 24BSIT-0873, 24BSIT-0781"
-          className="w-full bg-primary border border-white rounded-xl p-3 text-sm focus:outline-none focus:border-green-700 text-white "
-        />
-      </div>
-
+    <form onSubmit={handleSubmit} className="space-y-5 font-inter text-white">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-sm tracking-wider font-semibold mb-1.5">
@@ -59,7 +45,7 @@ export default function AddPatientForm({
             value={firstName}
             onChange={(e) => setFirstName(e.target.value)}
             placeholder="John"
-            className="w-full bg-primary border border-white rounded-xl p-3 text-sm focus:outline-none focus:border-green-700 text-white"
+            className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
           />
         </div>
         <div>
@@ -72,9 +58,23 @@ export default function AddPatientForm({
             value={lastName}
             onChange={(e) => setLastName(e.target.value)}
             placeholder="Doe"
-            className="w-full bg-primary border border-white rounded-xl p-3 text-sm focus:outline-none focus:border-green-700 text-white "
+            className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
           />
         </div>
+      </div>
+
+      <div>
+        <label className="block text-sm tracking-wider font-semibold mb-1.5">
+          Contact Number
+        </label>
+        <input
+          type="tel"
+          required
+          value={contactNumber}
+          onChange={(e) => setContactNumber(e.target.value)}
+          placeholder="e.g., +63 912 345 6789"
+          className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+        />
       </div>
 
       <div>
@@ -85,7 +85,7 @@ export default function AddPatientForm({
           required
           value={gender}
           onChange={(e) => setGender(e.target.value)}
-          className="w-full bg-primary border border-white rounded-xl p-3 text-sm focus:outline-none focus:border-green-700 "
+          className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
         >
           <option value="">Choose Gender</option>
           <option value="male">Male</option>
@@ -103,7 +103,7 @@ export default function AddPatientForm({
         </button>
         <button
           type="submit"
-          className="px-4 py-2 bg-green-900 hover:bg-green-700 text-white rounded-lg text-sm font-medium transition-colors"
+          className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"
         >
           Add Patient
         </button>

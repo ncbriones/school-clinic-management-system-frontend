@@ -16,33 +16,33 @@ const NurseCard = ({ nurse, handleInitialDelete }: NurseCardProps) => {
     : "NU";
 
   return (
-    <div className="bg-primary border border-primary/80 rounded-2xl p-6 shadow-md transition-all duration-200 flex flex-col justify-between hover:shadow-lg">
+    <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 text-slate-700 shadow-sm transition-shadow duration-200 hover:shadow-md md:p-6">
       <div>
-        <div className="flex items-center justify-between mb-5 border-b border-white/10 pb-4">
+        <div className="mb-5 flex items-center justify-between border-b border-slate-200 pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/1 flex items-center justify-center font-bold font-inter text-slate-200 text-sm tracking-wider">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-sm font-bold tracking-wider text-blue-700">
               {initials}
             </div>
             <div>
-              <h2 className="text-lg font-bold text-white font-inter tracking-wide capitalize">
+              <h2 className="text-base font-semibold tracking-tight capitalize text-slate-900">
                 {nurse.name}
               </h2>
-              <p className="text-xs text-slate-100 font-inter font-medium break-all mt-0.5">
+              <p className="mt-0.5 break-all text-xs font-medium text-slate-500">
                 {nurse.email}
               </p>
             </div>
           </div>
 
-          <span className="bg-green-900 text-white  text-xs uppercase tracking-wider font-bold p-2 rounded-md font-inter">
+          <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-slate-600">
             {nurse.role || "Nurse"}
           </span>
         </div>
 
         <div className="mb-4">
-          <p className="text-xs text-white font-inter uppercase font-semibold tracking-wider mb-3">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
             System Privileges:
           </p>
-          <p className="text-sm text-slate-300 font-inter leading-relaxed">
+          <p className="text-sm leading-relaxed text-slate-600">
             Authorized school clinic nurse staff with permission to manage
             inventory, log patients, and add treatment protocols.
           </p>
