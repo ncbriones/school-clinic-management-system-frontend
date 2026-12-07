@@ -6,13 +6,11 @@ type ConsultationCardProps = {
 };
 
 const ConsultationCard = ({ consultation }: ConsultationCardProps) => {
-  // Helper to ensure first letter is capitalized for names and categories
   const capitalizeText = (text: string) => {
     if (!text) return "";
     return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
   };
 
-  // Format date strings cleanly (e.g., Nov 9, 2026)
   const formatDate = (dateString: string) => {
     if (!dateString) return "N/A";
     return new Date(dateString).toLocaleDateString("en-US", {
@@ -22,7 +20,6 @@ const ConsultationCard = ({ consultation }: ConsultationCardProps) => {
     });
   };
 
-  // Safely structure full student name
   const patientName = consultation.patient
     ? `${capitalizeText(consultation.patient.firstName)} ${capitalizeText(consultation.patient.lastName)}`
     : "Unknown Student";
@@ -34,9 +31,8 @@ const ConsultationCard = ({ consultation }: ConsultationCardProps) => {
           {patientName}
         </h2>
         <p className="mt-1 text-xs font-medium tracking-wide text-slate-500">
-          Contact Number: {formatContactNumber(
-            consultation.patient?.patientContactNumber,
-          )}
+          Contact Number:{" "}
+          {formatContactNumber(consultation.patient?.patientContactNumber)}
         </p>
       </div>
 
@@ -76,7 +72,6 @@ const ConsultationCard = ({ consultation }: ConsultationCardProps) => {
           )}
         </div>
 
-        {/* Row 4: Visit Date at the Bottom */}
         <div>
           <p className="mb-0.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
             Visit Date:

@@ -17,13 +17,11 @@ export default function AddConsultationForm({
   const [illnesses, setIllnesses] = useState<Illness[]>([]);
   const [filteredMedicines, setFilteredMedicines] = useState<Medicine[]>([]);
 
-  // Form Field Tracking Variables
   const [reasonOfVisit, setReasonOfVisit] = useState("");
   const [selectedIllnessId, setSelectedIllnessId] = useState("");
   const [selectedMedicineId, setSelectedMedicineId] = useState("");
   const [quantity, setQuantity] = useState<number>(1);
 
-  // Initialize and load list variants from endpoints
   useEffect(() => {
     const fetchDropdownDependencies = async () => {
       try {
@@ -36,10 +34,9 @@ export default function AddConsultationForm({
     fetchDropdownDependencies();
   }, []);
 
-  // Filter out medications dynamically as diagnoses change
   const handleIllnessChange = (illnessIdStr: string) => {
     setSelectedIllnessId(illnessIdStr);
-    setSelectedMedicineId(""); // Reset child element configuration parameters
+    setSelectedMedicineId("");
 
     const targetCondition = illnesses.find(
       (i) => i.id === Number(illnessIdStr),
@@ -71,7 +68,6 @@ export default function AddConsultationForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5 font-inter text-white">
-      {/* Reason of Visit TextArea Input */}
       <div>
         <label className="block text-sm tracking-wider font-semibold mb-1.5">
           Reason of Visit
@@ -105,7 +101,6 @@ export default function AddConsultationForm({
         </select>
       </div>
 
-      {/* Filtered Medication Output Field */}
       <div>
         <label className="block text-sm tracking-wider font-semibold mb-1.5">
           Treatment
