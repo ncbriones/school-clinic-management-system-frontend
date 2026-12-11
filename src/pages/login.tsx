@@ -34,7 +34,9 @@ const Login = () => {
       if (data.role === "ADMIN") {
         navigate("/admin/dashboard");
       } else if (data.role === "NURSE") {
-        navigate("/");
+        navigate("/nurse/dashboard");
+      } else if (data.role === "DOCTOR") {
+        navigate("/doctor/dashboard");
       } else {
         navigate("/login");
       }

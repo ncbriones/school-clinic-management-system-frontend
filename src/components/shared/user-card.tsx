@@ -9,7 +9,7 @@ const UserCard = () => {
       <div className="min-w-0">
         <h2 className="truncate text-sm font-semibold leading-5">{name}</h2>
         <h3 className="mt-0.5 text-[11px] font-medium uppercase tracking-wider text-white/55">
-          {role}
+          ROLE: {role}
         </h3>
       </div>
     </div>

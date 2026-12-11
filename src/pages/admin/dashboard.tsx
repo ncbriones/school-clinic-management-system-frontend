@@ -23,11 +23,7 @@ const AdminDashboard = () => {
         const [consultationsRes, medicinesRes, nursesRes] = await Promise.all([
           api.get<Consultation[]>("/api/consultations"),
           api.get<Medicine[]>("/api/medicines"),
-          api.get<Nurse[]>("/api/users", {
-            params: {
-              role: "NURSE",
-            },
-          }),
+          api.get<Nurse[]>("/api/users"),
         ]);
 
         setConsultations(consultationsRes.data);
@@ -68,9 +64,9 @@ const AdminDashboard = () => {
             tone="blue"
           />
           <SummaryCard
-            title="Nurses"
+            title="Users"
             count={nurses.length}
-            description="Registered nurses"
+            description="Registered users"
             tone="amber"
           />
         </div>

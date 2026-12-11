@@ -1,15 +1,16 @@
 import { api } from "@/api/axios";
 import React, { useState } from "react";
 
-type AddNurseFormProps = {
+type AddUserFormProps = {
   onSuccess: () => void;
   onClose: () => void;
 };
 
-const AddNurseForm = ({ onSuccess, onClose }: AddNurseFormProps) => {
+const AddUserForm = ({ onSuccess, onClose }: AddUserFormProps) => {
   const [name, setName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
+  const [role, setRole] = useState<"NURSE" | "DOCTOR">("NURSE");
 
   const handleFormSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -18,7 +19,7 @@ const AddNurseForm = ({ onSuccess, onClose }: AddNurseFormProps) => {
       name,
       email,
       password,
-      role: "NURSE",
+      role,
     };
 
     try {
@@ -29,29 +30,54 @@ const AddNurseForm = ({ onSuccess, onClose }: AddNurseFormProps) => {
       setName("");
       setEmail("");
       setPassword("");
+      setRole("NURSE");
       onClose();
     } catch (error) {
-      console.error("Failed to register nurse:", error);
+      console.error(`Failed to register ${role.toLowerCase()}:`, error);
     }
   };
 
   return (
     <form onSubmit={handleFormSubmit} className="space-y-4">
       <div>
-        <label className="block text-sm font-bold mb-1.5">Name</label>
+        <label htmlFor="user-role" className="mb-1.5 block text-sm font-bold">
+          Role
+        </label>
+        <select
+          id="user-role"
+          value={role}
+          onChange={(e) => setRole(e.target.value as "NURSE" | "DOCTOR")}
+          className="w-full rounded-lg border border-slate-200 p-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
+        >
+          <option value="NURSE" className="bg-primary">
+            Nurse
+          </option>
+          <option value="DOCTOR" className="bg-primary">
+            Doctor
+          </option>
+        </select>
+      </div>
+      <div>
+        <label htmlFor="user-name" className="mb-1.5 block text-sm font-bold">
+          Name
+        </label>
         <input
+          id="user-name"
           type="text"
           required
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Enter Nurse Name"
+          placeholder={`Enter user name`}
           className="w-full rounded-lg border border-slate-200 p-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
         />
       </div>
 
       <div>
-        <label className="block text-sm font-bold mb-1.5">Email Address</label>
+        <label htmlFor="user-email" className="mb-1.5 block text-sm font-bold">
+          Email Address
+        </label>
         <input
+          id="user-email"
           type="email"
           required
           value={email}
@@ -62,8 +88,14 @@ const AddNurseForm = ({ onSuccess, onClose }: AddNurseFormProps) => {
       </div>
 
       <div>
-        <label className="block text-sm font-bold mb-1.5">Password</label>
+        <label
+          htmlFor="user-password"
+          className="mb-1.5 block text-sm font-bold"
+        >
+          Password
+        </label>
         <input
+          id="user-password"
           type="password"
           required
           value={password}
@@ -85,11 +117,11 @@ const AddNurseForm = ({ onSuccess, onClose }: AddNurseFormProps) => {
           type="submit"
           className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"
         >
-          Add Nurse
+          Add {role === "NURSE" ? "Nurse" : "Doctor"}
         </button>
       </div>
     </form>
   );
 };
 
-export default AddNurseForm;
+export default AddUserForm;

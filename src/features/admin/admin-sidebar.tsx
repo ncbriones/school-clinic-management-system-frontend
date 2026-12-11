@@ -67,10 +67,10 @@ const Sidebar = () => {
           <li>
             <NavLink
               className={({ isActive }) => getNavLinkClass(isActive)}
-              to="/admin/nurses"
+              to="/admin/users"
             >
               <UsersIcon size={20} />
-              <span>Nurses</span>
+              <span>Users</span>
             </NavLink>
           </li>
           <li>

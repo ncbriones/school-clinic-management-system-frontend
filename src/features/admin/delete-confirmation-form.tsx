@@ -2,12 +2,14 @@ import type React from "react";
 
 type DeleteConfirmationFormProps = {
   itemName: string;
+  itemRole: string;
   onConfirm: () => Promise<void> | void;
   onClose: () => void;
 };
 
 const DeleteConfirmationForm = ({
   itemName,
+  itemRole,
   onConfirm,
   onClose,
 }: DeleteConfirmationFormProps) => {
@@ -23,7 +25,7 @@ const DeleteConfirmationForm = ({
   return (
     <form onSubmit={handleSubmit}>
       <p className="mb-6 text-sm leading-relaxed text-slate-200">
-        Are you sure you want to permanently delete Nurse{" "}
+        Are you sure you want to permanently delete {itemRole.toLowerCase()}{" "}
         <strong className="font-semibold text-white">{itemName}</strong>? This
         action cannot be reversed.
       </p>

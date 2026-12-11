@@ -8,10 +8,11 @@ import Login from "./pages/login";
 import { authLoader } from "./auth-loader";
 import AdminLayout from "./layouts/admin-layout";
 import AdminDashboard from "./pages/admin/dashboard";
-import Nurses from "./pages/admin/nurses";
 import AdminRecords from "./pages/admin/records";
 import AdminInventory from "./pages/admin/inventory";
 import Protocol from "./pages/nurse/protocol";
+import Users from "./pages/admin/users";
+import DoctorDashboard from "./pages/doctor/dashboard";
 
 export const router = createBrowserRouter([
   {
@@ -28,8 +29,8 @@ export const router = createBrowserRouter([
         element: <AdminDashboard />,
       },
       {
-        path: "nurses",
-        element: <Nurses />,
+        path: "users",
+        element: <Users />,
       },
       {
         path: "records",
@@ -42,12 +43,23 @@ export const router = createBrowserRouter([
     ],
   },
   {
-    path: "/",
+    path: "/doctor",
+    element: <MainLayout />,
+    loader: authLoader(["DOCTOR"]),
+    children: [
+      {
+        path: "dashboard",
+        element: <DoctorDashboard />,
+      },
+    ],
+  },
+  {
+    path: "/nurse",
     element: <MainLayout />,
     loader: authLoader(["NURSE"]),
     children: [
       {
-        index: true,
+        path: "dashboard",
         element: <Dashboard />,
       },
       {
